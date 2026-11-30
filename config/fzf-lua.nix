@@ -20,10 +20,32 @@
     };
   };
 
+  autoCmd = [
+    {
+      event = [ "VimEnter" ];
+      callback.__raw = ''
+        function()
+          local arg = vim.fn.argv(0)
+          if arg ~= "" and vim.fn.isdirectory(arg) == 1 then
+            vim.schedule(function()
+              require("fzf-lua").files({ cwd = arg })
+            end)
+          end
+        end
+      '';
+    }
+  ];
+
   keymaps = [
     {
       mode = "n";
       key = "<leader>ff";
+      action = "<cmd>FzfLua files<cr>";
+      options.desc = "Fuzzy find files";
+    }
+    {
+      mode = "n";
+      key = "<leader>e";
       action = "<cmd>FzfLua files<cr>";
       options.desc = "Fuzzy find files";
     }

@@ -29,15 +29,6 @@
     }
     {
       mode = "n";
-      key = "<leader>e";
-      action = ":Ex<CR>";
-      options = {
-        desc = "Open file explorer";
-        silent = true;
-      };
-    }
-    {
-      mode = "n";
       key = "<leader>h";
       action = ":nohlsearch<CR>";
       options = {
